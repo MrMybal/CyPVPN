@@ -1,0 +1,10 @@
+build/
+.deps/
+bridge/vendor/
+*.key
+*.state
+*.tmp
+.CyDocBuild/node_modules/
+.CyDocBuild/toolchain/
+.CyDocBuild/internal/
+docs/VALIDATION.md

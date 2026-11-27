@@ -1,0 +1,6 @@
+add_executable(cypvpn_standalone standalone.cpp)
+target_link_libraries(cypvpn_standalone PRIVATE CyPVPN::Transport CyTransport::Loopback)
+if(CYPVPN_WITH_CYLINK)
+ add_executable(cypvpn_cylink cylink.cpp)
+ target_link_libraries(cypvpn_cylink PRIVATE CyPVPN::CyLink CyTransport::Loopback)
+endif()

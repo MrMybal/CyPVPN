@@ -1,0 +1,9 @@
+{
+  "name": "cypvpn-manual",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node toolchain/tools/cli.mjs build cydoc.config.json",
+    "check": "node toolchain/tools/cli.mjs check cydoc.config.json"
+  }
+}

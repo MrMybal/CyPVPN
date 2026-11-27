@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local build/dependency/state directories, excluded from delivery"
+paths = [
+  '''(^|/)build/''',
+  '''(^|/)\.deps/''',
+  '''(^|/)bridge/vendor/''',
+  '''(^|/)\.CyDocBuild/toolchain/'''
+]

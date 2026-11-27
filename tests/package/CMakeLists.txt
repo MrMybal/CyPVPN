@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(CyPVPNConsumer LANGUAGES CXX)
+find_package(CyPVPN 0.1 CONFIG REQUIRED COMPONENTS Core System)
+add_executable(cypvpn_consumer main.cpp)
+target_link_libraries(cypvpn_consumer PRIVATE CyPVPN::Core CyPVPN::System)

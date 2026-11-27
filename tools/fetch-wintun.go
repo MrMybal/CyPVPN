@@ -1,0 +1,5 @@
+// Explicit opt-in downloader. Never run during CMake configuration.
+package main
+import("archive/zip";"bytes";"crypto/sha256";"encoding/hex";"fmt";"io";"net/http";"os";"path/filepath")
+func main(){if len(os.Args)!=2{panic("usage: go run tools/fetch-wintun.go <destination>")};r,e:=http.Get("https://www.wintun.net/builds/wintun-0.14.1.zip");must(e);defer r.Body.Close();if r.StatusCode!=200{panic(r.Status)};b,e:=io.ReadAll(io.LimitReader(r.Body,16*1024*1024));must(e);sum:=sha256.Sum256(b);if hex.EncodeToString(sum[:])!="07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51"{panic("Wintun SHA256 mismatch")};z,e:=zip.NewReader(bytes.NewReader(b),int64(len(b)));must(e);must(os.MkdirAll(os.Args[1],0755));for _,f:=range z.File{name:="";if f.Name=="wintun/bin/amd64/wintun.dll"{name="wintun.dll"};if f.Name=="wintun/LICENSE.txt"{name="WINTUN-LICENSE.txt"};if name!=""{r,e:=f.Open();must(e);data,e:=io.ReadAll(r);r.Close();must(e);must(os.WriteFile(filepath.Join(os.Args[1],name),data,0644));h:=sha256.Sum256(data);fmt.Printf("%s SHA256=%x\n",name,h)}}}
+func must(e error){if e!=nil{panic(e)}}
